@@ -11,5 +11,8 @@ uv run python scripts/diagnostic_llm.py
 ```
 
 Day 9 activities: `activities/ticket_model.py`, `activities/async_fake_llm.py`,
-`activities/concurrent_http.py`, `activities/overfitting.ipynb` (`uv sync --group ml`).
+`activities/concurrent_http.py`, `activities/overfitting.ipynb`.
+Day 10: `activities/day10/*.py` and the ticket priority baseline
+(`uv run python -m ai_lab.priority.train`, model card in `docs/model_card_priority.md`).
+
 See `AGENTS.md` for layout and rules.

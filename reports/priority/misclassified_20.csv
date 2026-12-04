@@ -1,0 +1,21 @@
+row,text,true,predicted,confidence
+667,Quick one: How do I fix the error message in the payroll system? Thanks.,low,medium,0.52
+129,"Hello, I cannot access the CRM since this morning.",medium,high,0.96
+323,How do I fix the error message in the payroll system? Please check.,medium,low,0.62
+590,"Good morning, The printer is not working for anyone in the office. Thanks.",critical,high,0.77
+805,Help - The website is not working. Regards.,high,medium,0.67
+522,FYI The payroll system sometimes shows an error. Thanks.,high,medium,0.87
+510,How do I fix the error message in the shared drive? Please check.,medium,low,0.54
+1144,Quick one: The email is not working for anyone in the office. Please check.,critical,high,0.65
+1075,"Good morning, Please create a new account for the database. Asap please.",medium,low,0.93
+1140,How do I fix the error message in the website? Regards.,low,medium,0.47
+1154,"Hi team, The billing portal is very slow and blocks our deadline today. Can you help?",critical,high,0.95
+910,Quick one: The laptop sometimes shows an error. No rush.,low,medium,0.84
+126,Help - The Wi-Fi is not working. Please check.,medium,high,0.67
+967,Help - The Wi-Fi is not working for me but I have a workaround. Thanks.,high,medium,0.83
+501,"Hello, The printer fails now and then. Please check.",high,medium,0.8
+1114,FYI The email is not working. Regards.,high,medium,0.76
+707,"Hello, The phone line is not working for anyone in the office. Asap please.",critical,high,0.76
+162,"Good morning, The VPN is not working for my whole team. Can you help?",medium,high,0.93
+944,FYI Please create a new account for the payroll system. Can you help?,medium,low,0.86
+196,The VPN keeps crashing during client calls. Please check.,medium,high,0.98
