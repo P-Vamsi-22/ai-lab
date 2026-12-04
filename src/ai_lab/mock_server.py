@@ -1,0 +1,89 @@
+"""A tiny local HTTP server for tests and demos (real sockets, no internet, no API key).
+
+Endpoints:
+  GET  /delay/<seconds>          waits, then {"slept": seconds}
+  GET  /status/<code>            replies with that status code
+  GET  /flaky/<key>?fail=N&code=C  fails N times with C (default 503), then 200 {"ok": true}
+  GET  /notjson                  200 with a plain-text body
+  POST /chat/completions         OpenAI-style reply whose content is MockServer.llm_content
+"""
+
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+
+class _Handler(BaseHTTPRequestHandler):
+    server: "MockServer"
+
+    def log_message(self, *args: Any) -> None:  # keep test output quiet
+        pass
+
+    def _send(self, status: int, body: Any, content_type: str = "application/json") -> None:
+        raw = body.encode() if isinstance(body, str) else json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        url = urlparse(self.path)
+        parts = url.path.strip("/").split("/")
+        query = parse_qs(url.query)
+        if parts[0] == "delay" and len(parts) == 2:
+            seconds = float(parts[1])
+            time.sleep(seconds)
+            self._send(200, {"slept": seconds})
+        elif parts[0] == "status" and len(parts) == 2:
+            code = int(parts[1])
+            self._send(code, {"status": code})
+        elif parts[0] == "flaky" and len(parts) == 2:
+            fail = int(query.get("fail", ["1"])[0])
+            code = int(query.get("code", ["503"])[0])
+            with self.server.lock:
+                seen = self.server.hits.get(parts[1], 0)
+                self.server.hits[parts[1]] = seen + 1
+            if seen < fail:
+                self._send(code, {"error": "temporary"})
+            else:
+                self._send(200, {"ok": True, "attempts": seen + 1})
+        elif parts[0] == "notjson":
+            self._send(200, "hello", content_type="text/plain")
+        else:
+            self._send(404, {"error": "not found"})
+
+    def do_POST(self) -> None:
+        length = int(self.headers.get("Content-Length", 0))
+        self.rfile.read(length)
+        if self.path.rstrip("/").endswith("/chat/completions"):
+            self._send(200, {"choices": [{"message": {"content": self.server.llm_content}}]})
+        else:
+            self._send(404, {"error": "not found"})
+
+
+class MockServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self) -> None:
+        super().__init__(("127.0.0.1", 0), _Handler)  # port 0 = any free port
+        self.hits: dict[str, int] = {}
+        self.lock = threading.Lock()
+        self.llm_content = '{"category": "network", "priority": 3, "summary": "VPN login fails."}'
+        self._thread = threading.Thread(target=self.serve_forever, daemon=True)
+
+    @property
+    def url(self) -> str:
+        host, port = self.server_address[:2]
+        return f"http://{host}:{port}"
+
+    def __enter__(self) -> "MockServer":
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.shutdown()
+        self.server_close()
