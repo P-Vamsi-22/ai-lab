@@ -21,3 +21,7 @@ wheels/
 
 # Trained model files are rebuilt by `uv run python -m ai_lab.priority.train` (seeded)
 models/
+
+# Day 12: embedding cache and the Chroma vector database are rebuilt by the scripts
+.cache/
+.chroma/

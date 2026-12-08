@@ -1,0 +1,14 @@
+{
+  "correct": 15,
+  "total": 15,
+  "answerable_correct": 12,
+  "answerable": 12,
+  "refusals_correct": 3,
+  "unanswerable": 3,
+  "cited_expected_doc": 12,
+  "citation_precision": 1.0,
+  "llm_calls": 14,
+  "cost_usd": 0.003688,
+  "p50_ms": 1028.5,
+  "p95_ms": 6233.2
+}

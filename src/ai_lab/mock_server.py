@@ -7,8 +7,10 @@ Endpoints:
   GET  /notjson                  200 with a plain-text body
   POST /chat/completions         OpenAI-style reply (+ token usage) whose content is
                                  MockServer.llm_content, or llm_handler(request) when set
+  POST /embeddings               OpenAI-style embeddings: deterministic bag-of-words vectors
 """
 
+import asyncio
 import json
 import threading
 import time
@@ -16,6 +18,8 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
+
+from ai_lab.embeddings import HashingEmbedder
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -81,6 +85,19 @@ class _Handler(BaseHTTPRequestHandler):
                     },
                 },
             )
+        elif self.path.rstrip("/").endswith("/embeddings"):
+            texts = body.get("input", [])
+            texts = [texts] if isinstance(texts, str) else texts
+            with self.server.lock:
+                self.server.embedding_requests.append(body)
+            vectors = asyncio.run(HashingEmbedder(256).embed(texts))
+            data = [
+                {"object": "embedding", "index": i, "embedding": v} for i, v in enumerate(vectors)
+            ]
+            tokens = sum(len(t.split()) for t in texts)
+            self._send(
+                200, {"data": data, "usage": {"prompt_tokens": tokens, "total_tokens": tokens}}
+            )
         else:
             self._send(404, {"error": "not found"})
 
@@ -96,6 +113,7 @@ class MockServer(ThreadingHTTPServer):
         # Optional: a function (request body -> reply text) for tests that need per-request answers.
         self.llm_handler: Callable[[dict[str, Any]], str] | None = None
         self.requests: list[dict[str, Any]] = []  # every chat request received, for assertions
+        self.embedding_requests: list[dict[str, Any]] = []
         self._thread = threading.Thread(target=self.serve_forever, daemon=True)
 
     @property

@@ -22,6 +22,8 @@ PRICES: dict[str, Price] = {
     "gemini-2.5-flash": Price(0.30, 2.50),
     "gemini-3.5-flash": Price(1.50, 9.00),
     "gemini-3-flash-preview": Price(0.50, 3.00),
+    # embeddings: input tokens only
+    "gemini-embedding-001": Price(0.15, 0.0),
 }
 
 

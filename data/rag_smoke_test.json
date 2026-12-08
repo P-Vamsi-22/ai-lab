@@ -1,0 +1,17 @@
+[
+  {"id": 1, "question": "How many days of casual leave and sick leave do I get per year?", "expected_sources": ["leave-policy"], "keywords": ["12", "8"]},
+  {"id": 2, "question": "How many days in advance must I apply for casual leave?", "expected_sources": ["leave-policy"], "keywords": ["2 working days"]},
+  {"id": 3, "question": "Can I take half a day of sick leave?", "expected_sources": ["leave-policy"], "keywords": ["half"]},
+  {"id": 4, "question": "How many unused casual leave days can I carry over, and by when must I use them?", "expected_sources": ["leave-policy"], "keywords": ["5", "31 March"]},
+  {"id": 5, "question": "Which leave can I take during my probation period?", "expected_sources": ["leave-policy"], "keywords": ["sick leave"]},
+  {"id": 6, "question": "How many company holidays are there each year?", "expected_sources": ["leave-policy"], "keywords": ["10"]},
+  {"id": 7, "question": "How long do I have to submit an expense claim for reimbursement?", "expected_sources": ["expenses-reimbursement"], "keywords": ["30"]},
+  {"id": 8, "question": "What is the hotel limit per night in a metro city like Mumbai?", "expected_sources": ["business-travel"], "keywords": ["9000"]},
+  {"id": 9, "question": "What is the minimum length of a password?", "expected_sources": ["password-policy"], "keywords": ["14"]},
+  {"id": 10, "question": "I lost my company laptop. How quickly do I have to report it?", "expected_sources": ["laptops-equipment", "security-incidents"], "keywords": ["1 hour"]},
+  {"id": 11, "question": "For how long can I restore a file I deleted from OneDrive?", "expected_sources": ["backup-retention"], "keywords": ["93"]},
+  {"id": 12, "question": "What are the data classification levels?", "expected_sources": ["data-classification"], "keywords": ["public", "internal", "confidential", "restricted"]},
+  {"id": 13, "question": "Is there free parking for employees at the office?", "expected_sources": [], "keywords": [], "answerable": false},
+  {"id": 14, "question": "What is the vesting schedule for employee stock options?", "expected_sources": [], "keywords": [], "answerable": false},
+  {"id": 15, "question": "Can I bring my dog to the office?", "expected_sources": [], "keywords": [], "answerable": false}
+]

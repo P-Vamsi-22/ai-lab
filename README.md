@@ -18,4 +18,9 @@ Day 10: `activities/day10/*.py` and the ticket priority baseline
 Day 11: `activities/day11/*.py`, prompt templates in `prompts/`, and the LLM vs baseline
 lab (`uv run python -m ai_lab.priority.llm_eval`).
 
+Day 12: embeddings (`ai_lab.embeddings`, batched and cached in `.cache/`), Chroma vector
+store in `.chroma/`, and the Policy Q&A RAG over the synthetic HR/IT policies in
+`data/policies/` (`uv run python -m ai_lab.rag "question"`; 15-question smoke test:
+`uv run python -m ai_lab.rag.smoke`). Activities: `activities/day12/*.py`.
+
 See `AGENTS.md` for layout and rules.

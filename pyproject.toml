@@ -24,6 +24,10 @@ ml = [
     "pandas>=3.1.2",
     "scikit-learn>=1.9.1",
 ]
+rag = [
+    "chromadb>=1.5.9",
+    "numpy>=2.5.5",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -34,7 +38,7 @@ packages = ["src/ai_lab"]
 
 [tool.uv]
 # The ML libraries are needed by the Day 10 lab and its tests, so install them by default.
-default-groups = ["dev", "ml"]
+default-groups = ["dev", "ml", "rag"]
 
 [tool.ruff]
 target-version = "py312"

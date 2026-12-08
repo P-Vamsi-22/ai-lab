@@ -19,4 +19,6 @@ def test_thinking_tokens_count_as_output():
 def test_unknown_model_has_no_silent_zero_cost():
     with pytest.raises(KeyError, match="no price"):
         cost_usd("some-new-model", Usage(1, 1))
-    assert all(p.output_per_m >= p.input_per_m for p in PRICES.values())
+    assert all(
+        p.output_per_m >= p.input_per_m for name, p in PRICES.items() if "embedding" not in name
+    )

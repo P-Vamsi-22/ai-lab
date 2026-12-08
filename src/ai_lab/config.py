@@ -26,6 +26,19 @@ class Settings(BaseSettings):
     # (see aistudio.google.com/rate-limit); raise this on a paid key. 0 = no limit.
     requests_per_minute: float = Field(default=8, ge=0, le=10_000)
 
+    # Embeddings (Day 12) - same key and endpoint as the LLM
+    embedding_model: str = "gemini-embedding-001"
+    embedding_batch_size: int = Field(default=50, ge=1, le=100)  # texts per API request
+    embedding_requests_per_minute: float = Field(default=30, ge=0, le=10_000)
+    embedding_cache_path: str = ".cache/embeddings.sqlite"  # git-ignored
+
+    # RAG (Day 12)
+    chroma_path: str = ".chroma"  # persistent vector database folder, git-ignored
+    rag_top_k: int = Field(default=4, ge=1, le=20)
+    # Below this cosine score the best chunk is treated as "not relevant": answer "I don't know"
+    # without calling the LLM. Tune it with activities/day12/threshold_offtopic.py.
+    rag_min_score: float = Field(default=0.60, ge=0, le=1)
+
 
 @lru_cache
 def get_settings() -> Settings:
