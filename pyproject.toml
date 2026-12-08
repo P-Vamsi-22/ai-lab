@@ -27,6 +27,10 @@ ml = [
 rag = [
     "chromadb>=1.5.9",
     "numpy>=2.5.5",
+    "rank-bm25>=0.2.2",
+]
+rerank = [
+    "sentence-transformers>=6.3.0",
 ]
 
 [build-system]
@@ -38,7 +42,7 @@ packages = ["src/ai_lab"]
 
 [tool.uv]
 # The ML libraries are needed by the Day 10 lab and its tests, so install them by default.
-default-groups = ["dev", "ml", "rag"]
+default-groups = ["dev", "ml", "rag", "rerank"]
 
 [tool.ruff]
 target-version = "py312"

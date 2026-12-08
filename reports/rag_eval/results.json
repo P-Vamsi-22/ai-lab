@@ -1,0 +1,117 @@
+{
+  "retrieval": {
+    "v1": {
+      "hit@1": 0.923,
+      "hit@3": 1,
+      "hit@5": 1,
+      "mrr@5": 0.962,
+      "precision@5": 0.208,
+      "recall@5": 1.0,
+      "chunks": 76,
+      "retrieval_p50_ms": 9.7,
+      "retrieval_p95_ms": 11.8
+    },
+    "fixed500": {
+      "hit@1": 0.692,
+      "hit@3": 0.808,
+      "hit@5": 0.885,
+      "mrr@5": 0.763,
+      "precision@5": 0.177,
+      "recall@5": 0.865,
+      "chunks": 37,
+      "retrieval_p50_ms": 9.0,
+      "retrieval_p95_ms": 13.1
+    },
+    "recursive800": {
+      "hit@1": 0.923,
+      "hit@3": 0.962,
+      "hit@5": 0.962,
+      "mrr@5": 0.942,
+      "precision@5": 0.2,
+      "recall@5": 0.962,
+      "chunks": 22,
+      "retrieval_p50_ms": 8.9,
+      "retrieval_p95_ms": 10.7
+    },
+    "bm25": {
+      "hit@1": 0.654,
+      "hit@3": 0.808,
+      "hit@5": 0.885,
+      "mrr@5": 0.744,
+      "precision@5": 0.185,
+      "recall@5": 0.885,
+      "chunks": 76,
+      "retrieval_p50_ms": 11.0,
+      "retrieval_p95_ms": 13.4
+    },
+    "hybrid": {
+      "hit@1": 0.846,
+      "hit@3": 0.962,
+      "hit@5": 1,
+      "mrr@5": 0.912,
+      "precision@5": 0.208,
+      "recall@5": 1.0,
+      "chunks": 76,
+      "retrieval_p50_ms": 10.0,
+      "retrieval_p95_ms": 13.7
+    },
+    "rerank": {
+      "hit@1": 0.885,
+      "hit@3": 0.962,
+      "hit@5": 1,
+      "mrr@5": 0.933,
+      "precision@5": 0.208,
+      "recall@5": 1.0,
+      "chunks": 76,
+      "retrieval_p50_ms": 182.4,
+      "retrieval_p95_ms": 324.0
+    },
+    "v2": {
+      "hit@1": 0.885,
+      "hit@3": 0.962,
+      "hit@5": 1,
+      "mrr@5": 0.933,
+      "precision@5": 0.208,
+      "recall@5": 1.0,
+      "chunks": 76,
+      "retrieval_p50_ms": 181.8,
+      "retrieval_p95_ms": 228.4
+    }
+  },
+  "answers": {
+    "v1": {
+      "correct": 29,
+      "total": 30,
+      "answerable_correct": 25,
+      "answerable": 26,
+      "refusals_correct": 4,
+      "unanswerable": 4,
+      "citation_precision": 1.0,
+      "llm_calls": 27,
+      "avg_input_tokens": 471,
+      "avg_output_tokens": 52,
+      "cost_per_1k_queries": 0.2439,
+      "llm_p50_ms": 5581.2,
+      "llm_p95_ms": 10834.7,
+      "retrieval_p50_ms": 13.3,
+      "retrieval_p95_ms": 36.1
+    },
+    "v2": {
+      "correct": 29,
+      "total": 30,
+      "answerable_correct": 25,
+      "answerable": 26,
+      "refusals_correct": 4,
+      "unanswerable": 4,
+      "citation_precision": 1.0,
+      "llm_calls": 27,
+      "avg_input_tokens": 478,
+      "avg_output_tokens": 57,
+      "cost_per_1k_queries": 0.258,
+      "llm_p50_ms": 5186.5,
+      "llm_p95_ms": 14331.5,
+      "retrieval_p50_ms": 312.5,
+      "retrieval_p95_ms": 765.9
+    }
+  }
+}

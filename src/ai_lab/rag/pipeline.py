@@ -84,9 +84,10 @@ class RagAnswer:
     best_score: float
     hits: list[Hit] = field(default_factory=list)
     usage: Usage = field(default_factory=lambda: Usage(0, 0))
-    latency_ms: float = 0.0
+    latency_ms: float = 0.0  # LLM time
     cost: float = 0.0
     error: str = ""
+    retrieval_ms: float = 0.0  # local retrieval time (Day 13 retrievers)
 
 
 @dataclass
@@ -108,6 +109,7 @@ class RagPipeline:
         *,
         top_k: int = 4,
         min_score: float = 0.6,
+        retriever: Any = None,  # Day 13: a rag.retrievers.Retriever (chunker + mode)
     ) -> None:
         self.embedder = embedder
         self.store = store
@@ -115,6 +117,7 @@ class RagPipeline:
         self.model = model
         self.top_k = top_k
         self.min_score = min_score
+        self.retriever = retriever
 
     async def ingest(self, folder: Path = POLICY_DIR) -> IngestReport:
         docs = load_documents(folder)
@@ -137,10 +140,24 @@ class RagPipeline:
         return self.store.search(vector, k or self.top_k, where)
 
     async def answer(self, question: str, where: dict[str, Any] | None = None) -> RagAnswer:
-        hits = await self.retrieve(question, self.top_k, where)
-        best = hits[0].score if hits else 0.0
+        retrieval_ms = 0.0
+        if self.retriever is not None:
+            r = await self.retriever.search(question, self.top_k, where)
+            hits, best, retrieval_ms = r.hits, r.best_vector, r.ms
+        else:
+            hits = await self.retrieve(question, self.top_k, where)
+            best = hits[0].score if hits else 0.0
         if not hits or best < self.min_score:
-            return RagAnswer(question, NOT_FOUND, [], False, "below_threshold", best, hits)
+            return RagAnswer(
+                question,
+                NOT_FOUND,
+                [],
+                False,
+                "below_threshold",
+                best,
+                hits,
+                retrieval_ms=retrieval_ms,
+            )
         if self.llm is None:
             raise RuntimeError("RagPipeline needs an LLM client to generate answers")
         schema = answer_schema([h.id for h in hits])
@@ -155,7 +172,15 @@ class RagPipeline:
             )
         except ClientError as exc:
             return RagAnswer(
-                question, NOT_FOUND, [], False, "api_error", best, hits, error=str(exc)
+                question,
+                NOT_FOUND,
+                [],
+                False,
+                "api_error",
+                best,
+                hits,
+                error=str(exc),
+                retrieval_ms=retrieval_ms,
             )
         cost = cost_usd(self.model, r.usage) if self.model in PRICES else 0.0
         if not r.valid:
@@ -171,6 +196,7 @@ class RagPipeline:
                 r.latency_ms,
                 cost,
                 "; ".join(r.errors),
+                retrieval_ms,
             )
         v = r.value
         if not v.found:
@@ -185,6 +211,7 @@ class RagPipeline:
                 r.usage,
                 r.latency_ms,
                 cost,
+                retrieval_ms=retrieval_ms,
             )
         return RagAnswer(
             question,
@@ -197,6 +224,7 @@ class RagPipeline:
             r.usage,
             r.latency_ms,
             cost,
+            retrieval_ms=retrieval_ms,
         )
 
 

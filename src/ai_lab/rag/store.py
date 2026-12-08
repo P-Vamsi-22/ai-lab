@@ -23,8 +23,10 @@ class Hit:
 
 class VectorStore:
     def __init__(self, path: str | Path, collection: str = COLLECTION) -> None:
+        # Absolute path: Chroma caches clients by path string, so a relative ".chroma" from two
+        # different working folders must not look like the same database.
         self.client = chromadb.PersistentClient(
-            path=str(path), settings=ChromaSettings(anonymized_telemetry=False)
+            path=str(Path(path).resolve()), settings=ChromaSettings(anonymized_telemetry=False)
         )
         self.name = collection
 

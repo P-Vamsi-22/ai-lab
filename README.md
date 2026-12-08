@@ -23,4 +23,9 @@ store in `.chroma/`, and the Policy Q&A RAG over the synthetic HR/IT policies in
 `data/policies/` (`uv run python -m ai_lab.rag "question"`; 15-question smoke test:
 `uv run python -m ai_lab.rag.smoke`). Activities: `activities/day12/*.py`.
 
+Day 13: chunkers (`ai_lab.rag.chunking`), BM25 + RRF + cross-encoder rerank
+(`ai_lab.rag.hybrid`, `ai_lab.rag.retrievers`), and the Mini-Project 1 evaluation of RAG v1 vs v2
+on 30 labelled queries (`uv run python -m ai_lab.rag.evaluate`; demo:
+`uv run python -m ai_lab.rag --config v2 "question"`). Activities: `activities/day13/`.
+
 See `AGENTS.md` for layout and rules.
