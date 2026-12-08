@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     request_timeout_s: float = Field(default=20.0, gt=0, le=120)
     max_retries: int = Field(default=3, ge=0, le=10)
     backoff_base_s: float = Field(default=0.5, ge=0, le=10)
+    # Requests per minute we allow ourselves. Free-tier keys have low per-minute quotas
+    # (see aistudio.google.com/rate-limit); raise this on a paid key. 0 = no limit.
+    requests_per_minute: float = Field(default=8, ge=0, le=10_000)
 
 
 @lru_cache

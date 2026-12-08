@@ -83,3 +83,49 @@ async def test_three_concurrent_calls_beat_sequential(server):
         await asyncio.gather(*(c.get_json("/delay/0.3") for _ in range(3)))
         concurrent = time.perf_counter() - started
     assert concurrent < sequential / 2
+
+
+def _transport(responses):
+    """httpx mock transport that returns the given responses in order and records call times."""
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(time.perf_counter())
+        return responses[min(len(calls), len(responses)) - 1]
+
+    return httpx.MockTransport(handler), calls
+
+
+async def test_waits_as_long_as_the_server_asks_on_429():
+    body = '[{"error": {"code": 429, "details": [{"retryDelay": "0.4s"}]}}]'
+    transport, calls = _transport([httpx.Response(429, text=body), httpx.Response(200, json={})])
+    async with AsyncAPIClient("http://api.test", backoff_base_s=0.01, transport=transport) as c:
+        await c.get_json("/")
+    assert calls[1] - calls[0] >= 0.4  # waited retryDelay, not the 0.01 s backoff
+
+
+async def test_daily_quota_429_is_not_retried():
+    body = '{"error": {"message": "Quota exceeded for GenerateRequestsPerDayPerProjectPerModel"}}'
+    transport, calls = _transport([httpx.Response(429, text=body)])
+    async with AsyncAPIClient("http://api.test", max_retries=5, transport=transport) as c:
+        with pytest.raises(ClientError, match="daily quota"):
+            await c.get_json("/")
+    assert len(calls) == 1
+
+
+async def test_rate_limit_spaces_requests():
+    transport, calls = _transport([httpx.Response(200, json={})])
+    async with AsyncAPIClient("http://api.test", transport=transport, requests_per_minute=300) as c:
+        await asyncio.gather(*(c.get_json("/") for _ in range(4)))  # 300/min = one per 0.2 s
+    gaps = [b - a for a, b in zip(calls, calls[1:], strict=False)]
+    assert min(gaps) >= 0.18
+
+
+async def test_timed_latency_excludes_retry_waits():
+    transport, _ = _transport([httpx.Response(503), httpx.Response(200, json={"ok": 1})])
+    async with AsyncAPIClient("http://api.test", backoff_base_s=0.3, transport=transport) as c:
+        started = time.perf_counter()
+        data, latency_ms = await c.post_json_timed("/", {})
+        wall_ms = (time.perf_counter() - started) * 1000
+    assert data == {"ok": 1}
+    assert wall_ms >= 300 and latency_ms < 100  # the 0.3 s backoff is not counted as latency

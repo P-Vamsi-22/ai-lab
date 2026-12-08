@@ -15,4 +15,7 @@ Day 9 activities: `activities/ticket_model.py`, `activities/async_fake_llm.py`,
 Day 10: `activities/day10/*.py` and the ticket priority baseline
 (`uv run python -m ai_lab.priority.train`, model card in `docs/model_card_priority.md`).
 
+Day 11: `activities/day11/*.py`, prompt templates in `prompts/`, and the LLM vs baseline
+lab (`uv run python -m ai_lab.priority.llm_eval`).
+
 See `AGENTS.md` for layout and rules.

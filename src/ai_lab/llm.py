@@ -1,12 +1,15 @@
 """Ask an LLM (OpenAI-compatible chat API) to triage a ticket; validate its JSON with Pydantic."""
 
 import json
+from dataclasses import dataclass
+from typing import Any
 
 from pydantic import ValidationError
 
 from ai_lab.client import AsyncAPIClient, ClientError
 from ai_lab.config import Settings
 from ai_lab.models import TriageResult
+from ai_lab.pricing import Usage, cost_usd
 
 SYSTEM_PROMPT = (
     "You triage IT support tickets. Reply with ONLY a JSON object with these keys: "
@@ -42,6 +45,7 @@ def build_client(settings: Settings) -> AsyncAPIClient:
         max_retries=settings.max_retries,
         backoff_base_s=settings.backoff_base_s,
         headers={"Authorization": f"Bearer {settings.llm_api_key.get_secret_value()}"},
+        requests_per_minute=settings.requests_per_minute or None,
     )
 
 
@@ -61,3 +65,35 @@ async def triage_ticket(client: AsyncAPIClient, model: str, title: str, body: st
     except (KeyError, IndexError, TypeError) as exc:
         raise ClientError("unexpected response shape from the LLM API") from exc
     return parse_triage(content)
+
+
+@dataclass
+class ChatResult:
+    """One chat call: the text plus what it cost and how long it took."""
+
+    model: str
+    content: str
+    usage: Usage
+    latency_ms: float
+
+    @property
+    def cost_usd(self) -> float:
+        return cost_usd(self.model, self.usage)
+
+
+async def chat(
+    client: AsyncAPIClient,
+    model: str,
+    messages: list[dict[str, str]],
+    **params: Any,
+) -> ChatResult:
+    """POST /chat/completions and measure latency and tokens (any OpenAI-compatible API).
+    Latency = server time of the successful attempt (no rate-limit queueing or retry waits)."""
+    data, latency_ms = await client.post_json_timed(
+        "/chat/completions", {"model": model, "messages": messages, **params}
+    )
+    try:
+        content = data["choices"][0]["message"]["content"] or ""
+    except (KeyError, IndexError, TypeError) as exc:
+        raise ClientError("unexpected response shape from the LLM API") from exc
+    return ChatResult(model, content, Usage.from_openai(data.get("usage") or {}), latency_ms)

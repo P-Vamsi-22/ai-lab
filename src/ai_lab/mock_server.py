@@ -5,12 +5,14 @@ Endpoints:
   GET  /status/<code>            replies with that status code
   GET  /flaky/<key>?fail=N&code=C  fails N times with C (default 503), then 200 {"ok": true}
   GET  /notjson                  200 with a plain-text body
-  POST /chat/completions         OpenAI-style reply whose content is MockServer.llm_content
+  POST /chat/completions         OpenAI-style reply (+ token usage) whose content is
+                                 MockServer.llm_content, or llm_handler(request) when set
 """
 
 import json
 import threading
 import time
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
@@ -58,9 +60,27 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         length = int(self.headers.get("Content-Length", 0))
-        self.rfile.read(length)
+        body = json.loads(self.rfile.read(length) or b"{}")
         if self.path.rstrip("/").endswith("/chat/completions"):
-            self._send(200, {"choices": [{"message": {"content": self.server.llm_content}}]})
+            with self.server.lock:
+                self.server.requests.append(body)
+            handler = self.server.llm_handler
+            content = handler(body) if handler else self.server.llm_content
+            prompt_tokens = sum(
+                len(str(m.get("content", "")).split()) for m in body.get("messages", [])
+            )
+            completion_tokens = len(content.split())
+            self._send(
+                200,
+                {
+                    "choices": [{"message": {"role": "assistant", "content": content}}],
+                    "usage": {
+                        "prompt_tokens": prompt_tokens,
+                        "completion_tokens": completion_tokens,
+                        "total_tokens": prompt_tokens + completion_tokens,
+                    },
+                },
+            )
         else:
             self._send(404, {"error": "not found"})
 
@@ -73,6 +93,9 @@ class MockServer(ThreadingHTTPServer):
         self.hits: dict[str, int] = {}
         self.lock = threading.Lock()
         self.llm_content = '{"category": "network", "priority": 3, "summary": "VPN login fails."}'
+        # Optional: a function (request body -> reply text) for tests that need per-request answers.
+        self.llm_handler: Callable[[dict[str, Any]], str] | None = None
+        self.requests: list[dict[str, Any]] = []  # every chat request received, for assertions
         self._thread = threading.Thread(target=self.serve_forever, daemon=True)
 
     @property

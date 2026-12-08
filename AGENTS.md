@@ -12,6 +12,10 @@ Read this before changing code.
 - `src/ai_lab/priority/` – Day 10 ticket priority baseline (`data.py` makes the seeded dataset, `train.py` trains/evaluates/saves)
 - `activities/day10/` – scikit-learn activities (pipeline, depth curve, CV, ROC/PR, multi-metric grid); plots go to `reports/day10/`
 - `docs/model_card_priority.md` – model card for the baseline
+- `src/ai_lab/pricing.py` – token prices + cost per call · `structured.py` – JSON-schema output, validation, retries
+- `src/ai_lab/prompts.py` + `prompts/<name>/<version>.toml` – versioned prompt templates, dynamic few-shot selection
+- `src/ai_lab/priority/llm_eval.py` – Day 11 lab: LLM classifier vs baseline (cached calls in `reports/llm_eval/`)
+- `activities/day11/` – SDK call, 2-model cost log, invoice extraction + tool call, 20-ticket extraction, prompt runs
 - `activities/` – Day 9 activity scripts and the ML notebook
 - `scripts/diagnostic_llm.py` – baseline diagnostic (real LLM call)
 - `tests/` – pytest; never calls the internet
@@ -19,6 +23,7 @@ Read this before changing code.
 ## Commands
 - Install: `uv sync` (includes the `ml` group: scikit-learn, pandas, matplotlib, ipykernel)
 - Train the priority baseline: `uv run python -m ai_lab.priority.train`
+- LLM vs baseline: `uv run python -m ai_lab.priority.llm_eval` (`--limit 40 --runs 1` for a cheap check)
 - Lint/format: `uv run ruff check .` · `uv run ruff format .`
 - Tests: `uv run pytest`
 - Hooks: `uv run pre-commit install` (ruff + pytest run on every commit)
@@ -30,3 +35,5 @@ Read this before changing code.
 - Tests use `MockServer`, not real APIs. Add a test with every change; keep `uv run pytest` green.
 - Dependencies only with `uv add`; commit `pyproject.toml` and `uv.lock` together.
 - ML: split before fitting; every preprocessing step lives inside a `Pipeline`; fix `random_state`.
+- Prompts live in `prompts/` files, never inline in code; change wording in a new version file.
+- Every LLM answer is validated with Pydantic; log tokens, latency and cost; prices in `pricing.py`.
