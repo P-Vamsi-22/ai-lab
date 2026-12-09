@@ -1,0 +1,80 @@
+[
+ {
+  "prompt": "How many days of casual leave do I get per year?",
+  "team": {
+   "hops": [
+    "researcher: Find the company policy regarding the number of casual leave days allotted per year.",
+    "FINISH"
+   ],
+   "workers": [
+    "researcher"
+   ],
+   "answer": "You are allotted 12 days of casual leave per calendar year [leave-policy#1]. This leave is intended for short-term absences and personal needs.",
+   "calls": 5,
+   "tokens": 888,
+   "seconds": 26.1
+  },
+  "single": {
+   "tools": [
+    "search_policies"
+   ],
+   "answer": "You get 12 days of casual leave per calendar year (leave-policy#1).",
+   "calls": 2,
+   "tokens": 939,
+   "seconds": 9.9
+  }
+ },
+ {
+  "prompt": "What is 18% of 45,000?",
+  "team": {
+   "hops": [
+    "math: Calculate 18% of 45,000",
+    "FINISH"
+   ],
+   "workers": [
+    "math"
+   ],
+   "answer": "18% of 45,000 is 8,100. This was calculated by finding 18 percent of the total value.",
+   "calls": 5,
+   "tokens": 1242,
+   "seconds": 25.3
+  },
+  "single": {
+   "tools": [
+    "percent_of"
+   ],
+   "answer": "18% of 45,000 is 8,100.",
+   "calls": 2,
+   "tokens": 830,
+   "seconds": 10.2
+  }
+ },
+ {
+  "prompt": "What is the yearly learning budget, and how much is left if I have already spent 12,500?",
+  "team": {
+   "hops": [
+    "researcher: Find the yearly learning budget company policy limit.",
+    "math: Subtract 12,500 from the yearly learning budget of 40,000 to find the remaining amount.",
+    "FINISH"
+   ],
+   "workers": [
+    "researcher",
+    "math"
+   ],
+   "answer": "The yearly learning budget limit is INR 40,000 per calendar year [learning-budget#1]. After spending 12,500, you have INR 27,500 left remaining [learning-budget#1].",
+   "calls": 8,
+   "tokens": 1980,
+   "seconds": 40.2
+  },
+  "single": {
+   "tools": [
+    "search_policies",
+    "subtract"
+   ],
+   "answer": "The yearly learning budget is INR 40,000 per calendar year [learning-budget#1]. After spending 12,500, you have INR 27,500 left.",
+   "calls": 3,
+   "tokens": 1583,
+   "seconds": 15.5
+  }
+ }
+]

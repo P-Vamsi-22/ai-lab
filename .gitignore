@@ -25,3 +25,6 @@ models/
 # Day 12: embedding cache and the Chroma vector database are rebuilt by the scripts
 .cache/
 .chroma/
+
+# Day 15: the agent's long-term memory (Chroma) - personal facts stay on this machine
+.memory/

@@ -39,6 +39,17 @@ class Settings(BaseSettings):
     # without calling the LLM. Tune it with activities/day12/threshold_offtopic.py.
     rag_min_score: float = Field(default=0.60, ge=0, le=1)
 
+    # MCP server (Day 15). The token is required only for the HTTP transport: clients must send
+    # "Authorization: Bearer <token>". Put it in .env, never in code. At least 32 characters.
+    mcp_token: SecretStr | None = None
+    mcp_port: int = Field(default=8765, ge=1024, le=65535)
+
+    # Agent memory (Day 15)
+    memory_budget_tokens: int = Field(default=1200, ge=200, le=100_000)  # summary + kept turns
+    memory_keep_turns: int = Field(default=2, ge=1, le=20)  # newest turns always kept verbatim
+    memory_path: str = ".memory"  # long-term facts (own Chroma folder, git-ignored)
+    memory_collection: str = "agent-memory"
+
 
 @lru_cache
 def get_settings() -> Settings:

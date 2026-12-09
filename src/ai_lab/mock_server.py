@@ -7,6 +7,7 @@ Endpoints:
   GET  /notjson                  200 with a plain-text body
   POST /chat/completions         OpenAI-style reply (+ token usage) whose content is
                                  MockServer.llm_content, or llm_handler(request) when set
+                                 (a handler may return a whole message dict with tool_calls)
   POST /embeddings               OpenAI-style embeddings: deterministic bag-of-words vectors
 """
 
@@ -69,15 +70,18 @@ class _Handler(BaseHTTPRequestHandler):
             with self.server.lock:
                 self.server.requests.append(body)
             handler = self.server.llm_handler
-            content = handler(body) if handler else self.server.llm_content
+            reply = handler(body) if handler else self.server.llm_content
+            # A handler may return a full assistant message (dict, e.g. with tool_calls).
+            message = reply if isinstance(reply, dict) else {"role": "assistant", "content": reply}
+            content = message.get("content") or ""
             prompt_tokens = sum(
                 len(str(m.get("content", "")).split()) for m in body.get("messages", [])
             )
-            completion_tokens = len(content.split())
+            completion_tokens = len(content.split()) or 1
             self._send(
                 200,
                 {
-                    "choices": [{"message": {"role": "assistant", "content": content}}],
+                    "choices": [{"message": message}],
                     "usage": {
                         "prompt_tokens": prompt_tokens,
                         "completion_tokens": completion_tokens,

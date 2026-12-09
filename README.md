@@ -28,4 +28,9 @@ Day 13: chunkers (`ai_lab.rag.chunking`), BM25 + RRF + cross-encoder rerank
 on 30 labelled queries (`uv run python -m ai_lab.rag.evaluate`; demo:
 `uv run python -m ai_lab.rag --config v2 "question"`). Activities: `activities/day13/`.
 
+Day 14: IT helpdesk agent with typed tools, permission levels, human approval for writes, step
+limit, timeouts and trajectory logs (`ai_lab.agents`); 10 scenario tests:
+`uv run python -m ai_lab.agents.scenarios`; interactive: `uv run python -m ai_lab.agents "..."`.
+Activities (hand-written loop, LangGraph port, router): `activities/day14/`.
+
 See `AGENTS.md` for layout and rules.

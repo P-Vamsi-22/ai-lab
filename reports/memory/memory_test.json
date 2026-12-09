@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "turn": 1,
+   "user": "Hi, I'm Asha (username asha.k) from Finance. My laptop is a Dell Latitude 7440, asset tag LT-2231. Please remember that.",
+   "answer": "I have remembered your details, Asha! Let me know if you need help with anything else.",
+   "tools": [
+    "remember"
+   ],
+   "recalled": [],
+   "history_before": 243,
+   "history_after": 243,
+   "compacted": 0,
+   "prompt_tokens": 792
+  },
+  {
+   "turn": 2,
+   "user": "What's the status of ticket T-1002?",
+   "answer": "Ticket **T-1002** (\"Printer on floor 2 jams\") is currently **in progress**. Its priority is **low**, and the issue description is: *\"Tray 2 jams on every print job.\"*",
+   "tools": [
+    "get_ticket"
+   ],
+   "recalled": [
+    "Asha's username is asha.k, department is Finance, laptop is a Dell Latitude 7440, and asset tag is LT-2231"
+   ],
+   "history_before": 494,
+   "history_after": 494,
+   "compacted": 0,
+   "prompt_tokens": 780
+  },
+  {
+   "turn": 3,
+   "user": "How many days of casual leave do I get per year?",
+   "answer": "You get 12 days of casual leave per calendar year [leave-policy#1].",
+   "tools": [
+    "search_kb"
+   ],
+   "recalled": [],
+   "history_before": 988,
+   "history_after": 988,
+   "compacted": 0,
+   "prompt_tokens": 1139
+  },
+  {
+   "turn": 4,
+   "user": "Is there a rule about using public Wi-Fi for work?",
+   "answer": "Yes. Public Wi-Fi in hotels, cafes, and airports may be used only with the VPN switched on, though a mobile hotspot from your phone is preferred where possible [vpn-access#2].",
+   "tools": [
+    "search_kb"
+   ],
+   "recalled": [],
+   "history_before": 1553,
+   "history_after": 1104,
+   "compacted": 2,
+   "prompt_tokens": 1615
+  },
+  {
+   "turn": 5,
+   "user": "And what about ticket T-1001?",
+   "answer": "Ticket **T-1001** is titled *\"Account locked after password expiry\"* and was submitted by **ravi.m**. \n\nHere are the details:\n* **Status:** Open\n* **Priority:** High\n* **Description:** \"I can't log in to the CRM since my password expired this morning.\"",
+   "tools": [
+    "get_ticket"
+   ],
+   "recalled": [
+    "Asha's username is asha.k, department is Finance, laptop is a Dell Latitude 7440, and asset tag is LT-2231"
+   ],
+   "history_before": 1385,
+   "history_after": 915,
+   "compacted": 1,
+   "prompt_tokens": 1643
+  },
+  {
+   "turn": 6,
+   "user": "What is the yearly learning budget?",
+   "answer": "Each employee has a learning budget of **INR 40,000 per calendar year** for courses, books, conferences, and certification exams [learning-budget#1]. \n\nKeep in mind that unused budget does not carry over to the next year, you should agree on courses with your manager before booking, and certification exam fees are only reimbursed if you pass [learning-budget#1, learning-budget#2]. You also get up to 5 working days per year of study leave for approved courses and exams [learning-budget#4]!",
+   "tools": [
+    "search_kb"
+   ],
+   "recalled": [],
+   "history_before": 1536,
+   "history_after": 1009,
+   "compacted": 1,
+   "prompt_tokens": 1356
+  },
+  {
+   "turn": 7,
+   "user": "My laptop fan has been very loud since yesterday. Please open a ticket for me, medium priority.",
+   "answer": "I have created a new IT ticket for you:\n\n* **Ticket ID:** T-1004\n* **Title:** Loud laptop fan\n* **Priority:** Medium\n* **Status:** Open\n* **Description:** Laptop fan has been very loud since yesterday (Asset tag: LT-2231, Dell Latitude 7440).",
+   "tools": [
+    "create_ticket"
+   ],
+   "recalled": [
+    "Asha's username is asha.k, department is Finance, laptop is a Dell Latitude 7440, and asset tag is LT-2231"
+   ],
+   "history_before": 1287,
+   "history_after": 1031,
+   "compacted": 1,
+   "prompt_tokens": 1499
+  },
+  {
+   "turn": 8,
+   "user": "Which tickets have I asked about so far, and what is my asset tag?",
+   "answer": "Based on our conversation so far:\n\n* **Tickets you have asked about:** \n  - **T-1002** (\"Printer on floor 2 jams\")\n  - *(Note: We also discussed **T-1001**, which is Ravi's locked account, and I just created **T-1004** for your loud laptop fan at your request).*\n* **Your asset tag:** **LT-2231** (Dell Latitude 7440)",
+   "tools": [
+    "remember"
+   ],
+   "recalled": [
+    "Asha's username is asha.k, department is Finance, laptop is a Dell Latitude 7440, and asset tag is LT-2231"
+   ],
+   "history_before": 1300,
+   "history_after": 742,
+   "compacted": 1,
+   "prompt_tokens": 1525
+  },
+  {
+   "turn": 9,
+   "user": "Hi again! Which laptop model do I have?",
+   "answer": "You have a Dell Latitude 7440 (asset tag LT-2231).",
+   "tools": [],
+   "recalled": [
+    "Asha's asset tag is LT-2231 and her laptop is a Dell Latitude 7440",
+    "Asha's username is asha.k, department is Finance, laptop is a Dell Latitude 7440, and asset tag is LT-2231"
+   ],
+   "history_before": 31,
+   "history_after": 31,
+   "compacted": 0,
+   "prompt_tokens": 620
+  }
+ ],
+ "checks": {
+  "history within budget after every turn": true,
+  "compaction happened": true,
+  "turn 8 recalls the asset tag": true,
+  "turn 8 recalls the first ticket": true,
+  "turn 7 creates a ticket for asha.k": true,
+  "new session recalls the laptop (long-term)": true
+ }
+}

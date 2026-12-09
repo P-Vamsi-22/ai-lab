@@ -12,11 +12,18 @@ dependencies = [
 ]
 
 [dependency-groups]
+agents = [
+    "langchain-google-genai>=4.6.0",
+    "langgraph>=1.2.25",
+]
 dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
+]
+mcp = [
+    "mcp>=2.3.0",
 ]
 ml = [
     "ipykernel>=7.4.0",
@@ -42,7 +49,7 @@ packages = ["src/ai_lab"]
 
 [tool.uv]
 # The ML libraries are needed by the Day 10 lab and its tests, so install them by default.
-default-groups = ["dev", "ml", "rag", "rerank"]
+default-groups = ["dev", "ml", "rag", "rerank", "agents", "mcp"]
 
 [tool.ruff]
 target-version = "py312"
