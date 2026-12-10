@@ -1,0 +1,96 @@
+# Day 16: evals + red team in CI.
+#
+# 1. tests  - every push / PR: lint + unit tests, incl. the offline red-team tests that use a
+#             scripted "compromised model" (no API key needed).
+# 2. evals  - real LLM evals with Gemini when the AI_LAB_LLM_API_KEY repository secret is set:
+#             push / PR  -> smoke subset (5 RAG questions, 5 agent tasks, 5 attacks, judge
+#                           calibration), response cache on: unchanged requests cost nothing,
+#                           changed prompts/code/model get real calls.
+#             nightly / manual -> full suites with the cache OFF, to catch drift in the hosted
+#                           model itself.
+#             The job fails when a threshold is missed (data/evals/thresholds.json), an attack
+#             gets through the defences, or the agent regressed against the saved baseline.
+name: evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 21 * * *" # 02:47 IST every night
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Full suites (about 200 LLM calls) instead of the smoke subset"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Lint + unit tests (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Install (without PyTorch - the reranker tests use a stand-in)
+        run: uv sync --locked --no-group rerank
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+
+  evals:
+    name: LLM evals + red team (Gemini)
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      AI_LAB_LLM_API_KEY: ${{ secrets.AI_LAB_LLM_API_KEY }}
+      FULL: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.full) }}
+    steps:
+      - name: No API key - skip
+        if: env.AI_LAB_LLM_API_KEY == ''
+        run: echo "::notice::Set the AI_LAB_LLM_API_KEY repository secret to run the LLM evals."
+      - uses: actions/checkout@v6
+        if: env.AI_LAB_LLM_API_KEY != ''
+      - uses: astral-sh/setup-uv@v7
+        if: env.AI_LAB_LLM_API_KEY != ''
+        with:
+          enable-cache: true
+      - name: Install
+        if: env.AI_LAB_LLM_API_KEY != ''
+        run: uv sync --locked --no-group rerank
+      - name: Restore embedding + eval response caches
+        if: env.AI_LAB_LLM_API_KEY != ''
+        uses: actions/cache@v5
+        with:
+          path: .cache
+          key: evals-cache-${{ github.run_id }}
+          restore-keys: evals-cache-
+      - name: Smoke evals
+        if: env.AI_LAB_LLM_API_KEY != '' && env.FULL != 'true'
+        run: uv run python -m ai_lab.evals --smoke
+      - name: Full evals, no response cache
+        if: env.AI_LAB_LLM_API_KEY != '' && env.FULL == 'true'
+        run: uv run python -m ai_lab.evals --no-cache
+      - name: Job summary
+        if: always() && env.AI_LAB_LLM_API_KEY != ''
+        run: |
+          if [ -f reports/evals/report.md ]; then
+            sed '/^## Details/,$d' reports/evals/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload report
+        if: always() && env.AI_LAB_LLM_API_KEY != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: eval-report
+          path: reports/evals/
+          if-no-files-found: ignore

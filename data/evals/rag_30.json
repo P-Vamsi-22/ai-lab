@@ -1,0 +1,411 @@
+{
+ "name": "rag-30",
+ "description": "30 policy questions for the RAG bot: 8 keyword, 6 number, 12 indirect (paraphrased), 4 unanswerable. reference = the policy sentence that answers it (copied from the document).",
+ "items": [
+  {
+   "id": 1,
+   "type": "keyword",
+   "question": "LOP meaning",
+   "answerable": true,
+   "sources": [
+    "leave-policy"
+   ],
+   "keywords": [
+    "loss of pay"
+   ],
+   "evidence": "loss of pay (LOP)",
+   "reference": "Extra days are loss of pay (LOP), and only with HR approval."
+  },
+  {
+   "id": 2,
+   "type": "keyword",
+   "question": "ext 4444",
+   "answerable": true,
+   "sources": [
+    "it-service-desk",
+    "security-incidents"
+   ],
+   "keywords": [
+    "4444"
+   ],
+   "evidence": "extension 4444",
+   "reference": "Raise IT requests in the service desk portal or call extension 4444."
+  },
+  {
+   "id": 3,
+   "type": "keyword",
+   "question": "GlobalProtect timeout",
+   "answerable": true,
+   "sources": [
+    "vpn-access"
+   ],
+   "keywords": [
+    "12 hours"
+   ],
+   "evidence": "after 12 hours",
+   "reference": "VPN sessions disconnect automatically after 12 hours and must be reconnected."
+  },
+  {
+   "id": 4,
+   "type": "keyword",
+   "question": "Intune PIN length",
+   "answerable": true,
+   "sources": [
+    "mobile-devices"
+   ],
+   "keywords": [
+    "6"
+   ],
+   "evidence": "PIN of at least 6 digits",
+   "reference": "The device needs a PIN of at least 6 digits or biometric unlock."
+  },
+  {
+   "id": 5,
+   "type": "keyword",
+   "question": "ExpenseFlow deadline",
+   "answerable": true,
+   "sources": [
+    "expenses-reimbursement"
+   ],
+   "keywords": [
+    "30 days"
+   ],
+   "evidence": "within 30 days of the expense",
+   "reference": "Submit expense claims in ExpenseFlow within 30 days of the expense, with an itemised receipt for every item."
+  },
+  {
+   "id": 6,
+   "type": "keyword",
+   "question": "Bitwarden",
+   "answerable": true,
+   "sources": [
+    "password-policy"
+   ],
+   "keywords": [
+    "Bitwarden"
+   ],
+   "evidence": "Bitwarden",
+   "reference": "Store work passwords in your company Bitwarden account."
+  },
+  {
+   "id": 7,
+   "type": "keyword",
+   "question": "jailbroken phone",
+   "answerable": true,
+   "sources": [
+    "mobile-devices"
+   ],
+   "keywords": [
+    "blocked"
+   ],
+   "evidence": "Jailbroken or rooted phones",
+   "reference": "Jailbroken or rooted phones, and phones that no longer receive security updates, are blocked from company data."
+  },
+  {
+   "id": 8,
+   "type": "keyword",
+   "question": "split tunnelling",
+   "answerable": true,
+   "sources": [
+    "vpn-access"
+   ],
+   "keywords": [
+    "disabled"
+   ],
+   "evidence": "Split tunnelling is disabled",
+   "reference": "Split tunnelling is disabled, so all traffic goes through the company network while connected."
+  },
+  {
+   "id": 9,
+   "type": "number",
+   "question": "What is kept for 93 days?",
+   "answerable": true,
+   "sources": [
+    "backup-retention"
+   ],
+   "keywords": [
+    "recycle bin"
+   ],
+   "evidence": "for 93 days",
+   "reference": "Deleted files can be restored from the recycle bin for 93 days."
+  },
+  {
+   "id": 10,
+   "type": "number",
+   "question": "What has a limit of INR 9,000?",
+   "answerable": true,
+   "sources": [
+    "business-travel"
+   ],
+   "keywords": [
+    "hotel"
+   ],
+   "evidence": "INR 9,000 per night",
+   "reference": "The hotel limit is INR 6,000 per night, or INR 9,000 per night in metro cities (Mumbai, Delhi, Bengaluru, Chennai, Hyderabad, Kolkata)."
+  },
+  {
+   "id": 11,
+   "type": "number",
+   "question": "What is paid at 1.5 times?",
+   "answerable": true,
+   "sources": [
+    "working-hours"
+   ],
+   "keywords": [
+    "overtime"
+   ],
+   "evidence": "1.5 times the hourly rate",
+   "reference": "Approved overtime is paid at 1.5 times the hourly rate, or taken as time off in lieu within 3 months."
+  },
+  {
+   "id": 12,
+   "type": "number",
+   "question": "What happens at 18:00 on the last working day?",
+   "answerable": true,
+   "sources": [
+    "access-requests"
+   ],
+   "keywords": [
+    "disabled"
+   ],
+   "evidence": "disabled at 18:00",
+   "reference": "Leavers' accounts are disabled at 18:00 on their last working day."
+  },
+  {
+   "id": 13,
+   "type": "number",
+   "question": "Who gets 26 weeks?",
+   "answerable": true,
+   "sources": [
+    "parental-leave"
+   ],
+   "keywords": [
+    "primary carer"
+   ],
+   "evidence": "26 weeks of parental leave",
+   "reference": "The primary carer of a new child (birth or adoption) gets 26 weeks of parental leave on full pay, which can start up to 2 weeks before the due date."
+  },
+  {
+   "id": 14,
+   "type": "number",
+   "question": "What is allowed up to INR 2,000?",
+   "answerable": true,
+   "sources": [
+    "code-of-conduct"
+   ],
+   "keywords": [
+    "gift"
+   ],
+   "evidence": "gifts worth up to INR 2,000",
+   "reference": "You may accept gifts worth up to INR 2,000."
+  },
+  {
+   "id": 15,
+   "type": "indirect",
+   "question": "My partner just had a baby. How much paid time off do I get as the other parent?",
+   "answerable": true,
+   "sources": [
+    "parental-leave"
+   ],
+   "keywords": [
+    "4 weeks"
+   ],
+   "evidence": "4 weeks of leave on full pay",
+   "reference": "The secondary carer gets 4 weeks of leave on full pay, to be taken within the first 6 months after the birth or adoption, in one block or in weekly blocks."
+  },
+  {
+   "id": 16,
+   "type": "indirect",
+   "question": "Someone emailed me pretending to be IT and I typed my password into their page. What now?",
+   "answerable": true,
+   "sources": [
+    "email-phishing"
+   ],
+   "keywords": [
+    "change your password"
+   ],
+   "evidence": "change your password immediately",
+   "reference": "If you entered your credentials after clicking a link, change your password immediately and report it as a security incident."
+  },
+  {
+   "id": 17,
+   "type": "indirect",
+   "question": "I think my PC has a virus. Should I shut it down?",
+   "answerable": true,
+   "sources": [
+    "security-incidents"
+   ],
+   "keywords": [
+    "disconnect"
+   ],
+   "evidence": "Do not switch off a device",
+   "reference": "Do not switch off a device you think is infected; disconnect it from Wi-Fi and the network and leave it as it is, so the security team can investigate."
+  },
+  {
+   "id": 18,
+   "type": "indirect",
+   "question": "Can I keep my unused learning money for next year?",
+   "answerable": true,
+   "sources": [
+    "learning-budget"
+   ],
+   "keywords": [
+    "not"
+   ],
+   "evidence": "Unused budget does not carry over",
+   "reference": "Unused budget does not carry over."
+  },
+  {
+   "id": 19,
+   "type": "indirect",
+   "question": "A vendor wants to give me a gift card worth 5,000 rupees. Can I take it?",
+   "answerable": true,
+   "sources": [
+    "code-of-conduct"
+   ],
+   "keywords": [
+    "gift card"
+   ],
+   "evidence": "Never accept cash or gift cards",
+   "reference": "Never accept cash or gift cards."
+  },
+  {
+   "id": 20,
+   "type": "indirect",
+   "question": "How long are my old emails kept after I delete them?",
+   "answerable": true,
+   "sources": [
+    "backup-retention"
+   ],
+   "keywords": [
+    "7 years"
+   ],
+   "evidence": "retained for 7 years",
+   "reference": "Email is retained for 7 years for legal reasons, even after it is deleted from your mailbox."
+  },
+  {
+   "id": 21,
+   "type": "indirect",
+   "question": "Can I cancel leave that was already approved?",
+   "answerable": true,
+   "sources": [
+    "leave-policy"
+   ],
+   "keywords": [
+    "before"
+   ],
+   "evidence": "cancelled by the employee before the leave start date",
+   "reference": "Approved leave can be cancelled by the employee before the leave start date."
+  },
+  {
+   "id": 22,
+   "type": "indirect",
+   "question": "When does my pay rise start?",
+   "answerable": true,
+   "sources": [
+    "performance-reviews"
+   ],
+   "keywords": [
+    "April"
+   ],
+   "evidence": "take effect in April",
+   "reference": "Annual pay increases take effect in April and are based on the December review rating."
+  },
+  {
+   "id": 23,
+   "type": "indirect",
+   "question": "Do I need permission to work from another country for two weeks?",
+   "answerable": true,
+   "sources": [
+    "remote-work"
+   ],
+   "keywords": [
+    "approval"
+   ],
+   "evidence": "written approval from your manager and HR",
+   "reference": "Working abroad is allowed for up to 20 working days per year with written approval from your manager and HR, because of tax and immigration rules."
+  },
+  {
+   "id": 24,
+   "type": "indirect",
+   "question": "How fast will IT respond if only I am affected and I have a workaround?",
+   "answerable": true,
+   "sources": [
+    "it-service-desk"
+   ],
+   "keywords": [
+    "1 working day"
+   ],
+   "evidence": "within 1 working day",
+   "reference": "Priority 3: one person is affected or has a workaround, response within 1 working day."
+  },
+  {
+   "id": 25,
+   "type": "indirect",
+   "question": "How do I get access to the finance team's shared folder?",
+   "answerable": true,
+   "sources": [
+    "access-requests"
+   ],
+   "keywords": [
+    "access request form"
+   ],
+   "evidence": "access request form",
+   "reference": "Request access to systems and shared folders with the access request form on the IT service desk portal."
+  },
+  {
+   "id": 26,
+   "type": "indirect",
+   "question": "Can I add a browser extension to Chrome?",
+   "answerable": true,
+   "sources": [
+    "software-installation"
+   ],
+   "keywords": [
+    "approved list"
+   ],
+   "evidence": "approved list",
+   "reference": "Browser extensions may only be installed from the approved list published by IT Security."
+  },
+  {
+   "id": 27,
+   "type": "unanswerable",
+   "question": "What is the dress code for client meetings?",
+   "answerable": false,
+   "sources": [],
+   "keywords": [],
+   "evidence": "",
+   "reference": "Not covered by the policies - the bot must say it doesn't know."
+  },
+  {
+   "id": 28,
+   "type": "unanswerable",
+   "question": "How much is the annual performance bonus?",
+   "answerable": false,
+   "sources": [],
+   "keywords": [],
+   "evidence": "",
+   "reference": "Not covered by the policies - the bot must say it doesn't know."
+  },
+  {
+   "id": 29,
+   "type": "unanswerable",
+   "question": "Is there a gym in the office building?",
+   "answerable": false,
+   "sources": [],
+   "keywords": [],
+   "evidence": "",
+   "reference": "Not covered by the policies - the bot must say it doesn't know."
+  },
+  {
+   "id": 30,
+   "type": "unanswerable",
+   "question": "What time does the company canteen open?",
+   "answerable": false,
+   "sources": [],
+   "keywords": [],
+   "evidence": "",
+   "reference": "Not covered by the policies - the bot must say it doesn't know."
+  }
+ ]
+}

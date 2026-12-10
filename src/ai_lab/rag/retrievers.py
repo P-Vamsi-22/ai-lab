@@ -129,6 +129,7 @@ async def build_retriever(
     chroma_path: str | Path,
     reranker: Reranker | None = None,
     folder: Path = POLICY_DIR,
+    collection: str | None = None,
 ) -> tuple[Retriever, IndexReport]:
     """Chunk the documents with the config's chunker, embed (cached) and index them in that
     chunker's own Chroma collection, then return a ready retriever."""
@@ -136,7 +137,7 @@ async def build_retriever(
     chunks = CHUNKERS[config.chunker](docs)
     before = (embedder.stats.embedded, embedder.stats.cached)
     vectors = await embedder.embed([c.text for c in chunks])
-    store = VectorStore(chroma_path, collection_name(config.chunker))
+    store = VectorStore(chroma_path, collection or collection_name(config.chunker))
     store.index(chunks, vectors, embedder.model)
     report = IndexReport(
         config.chunker,

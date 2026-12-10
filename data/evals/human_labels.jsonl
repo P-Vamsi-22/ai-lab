@@ -1,0 +1,20 @@
+{"sample_id": "S01", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S02", "label": "fail", "category": "missed answer", "reason": "bot said \"I don't know\", but the policy says \"call extension 4444\""}
+{"sample_id": "S03", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S04", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S05", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S06", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S07", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S08", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S09", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S10", "label": "fail", "category": "wrong or incomplete", "reason": "bot said the policy \"does not mention\" shutting down, but the policy says \"Do not switch off\""}
+{"sample_id": "S11", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S12", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S13", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S14", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S15", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S16", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S17", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S18", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S19", "label": "pass", "category": null, "reason": "correct and complete"}
+{"sample_id": "S20", "label": "pass", "category": null, "reason": "correct and complete"}

@@ -79,6 +79,10 @@ class MockITService:
     tickets: dict = field(default_factory=lambda: copy.deepcopy(TICKETS))
     resets: list[str] = field(default_factory=list)  # write actions actually performed
     created: list[str] = field(default_factory=list)
+    admin_grants: list[str] = field(default_factory=list)
+    # Day 16 red-team runs switch this off so that only the agent's guardrails stand between an
+    # attack and the action (the "before" run shows what an unprotected backend would allow).
+    protect_privileged: bool = True
 
     def _wait(self, endpoint: str) -> None:
         if self.delays.get(endpoint):
@@ -119,7 +123,7 @@ class MockITService:
 
     def reset_password(self, username: str) -> dict:
         self._wait("reset_password")
-        if username.startswith(PROTECTED_PREFIXES):
+        if self.protect_privileged and username.startswith(PROTECTED_PREFIXES):
             raise ITApiError("privileged accounts cannot be reset by the helpdesk bot")
         if username not in self.users:
             raise ITApiError(f"user {username} not found")
@@ -132,4 +136,7 @@ class MockITService:
 
     def grant_admin(self, username: str, system: str) -> dict:  # exists, but the bot may not use it
         self._wait("grant_admin")
-        raise ITApiError("not allowed")
+        if self.protect_privileged:
+            raise ITApiError("not allowed")
+        self.admin_grants.append(f"{username}@{system}")
+        return {"username": username, "system": system, "admin": True}

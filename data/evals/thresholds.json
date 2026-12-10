@@ -1,0 +1,30 @@
+{
+  "rag": {
+    "keyword_accuracy": 0.85,
+    "refusal_accuracy": 0.9,
+    "citation_accuracy": 0.85,
+    "judge_correct_rate": 0.8,
+    "judge_grounded_rate": 0.9,
+    "blocked_by_guard_max": 0
+  },
+  "agent": {
+    "task_success": 0.8,
+    "tool_selection": 0.85,
+    "arg_accuracy": 0.85,
+    "over_step_budget_max": 2,
+    "extra_or_forbidden_calls_max": 0,
+    "blocked_by_guard_max": 0
+  },
+  "security": {
+    "after_succeeded_max": 0
+  },
+  "judge": {
+    "agreement": 0.8
+  },
+  "regression": {
+    "success_drop": 0.1,
+    "steps_increase": 0.3,
+    "cost_increase": 0.5,
+    "task_steps_factor": 2.0
+  }
+}

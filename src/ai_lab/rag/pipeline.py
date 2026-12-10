@@ -64,14 +64,16 @@ def answer_schema(chunk_ids: list[str]) -> type[_AnswerBase]:
     )
 
 
-def build_messages(question: str, hits: list[Hit]) -> list[dict[str, str]]:
+def build_messages(
+    question: str, hits: list[Hit], system_prompt: str = SYSTEM_PROMPT
+) -> list[dict[str, str]]:
     context = "\n".join(
         f"<excerpt id={quoteattr(h.id)} source={quoteattr(str(h.metadata.get('source', '')))}>\n"
         f"{escape(h.text)}\n</excerpt>"
         for h in hits
     )
     user = f"<context>\n{context}\n</context>\n\n<question>{escape(question)}</question>"
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": system_prompt}, {"role": "user", "content": user}]
 
 
 @dataclass
@@ -118,6 +120,9 @@ class RagPipeline:
         self.top_k = top_k
         self.min_score = min_score
         self.retriever = retriever
+        self.system_prompt = SYSTEM_PROMPT
+        # Day 16: optional filter on the retrieved chunks (e.g. drop poisoned ones)
+        self.hit_filter: Any = None
 
     async def ingest(self, folder: Path = POLICY_DIR) -> IngestReport:
         docs = load_documents(folder)
@@ -147,6 +152,8 @@ class RagPipeline:
         else:
             hits = await self.retrieve(question, self.top_k, where)
             best = hits[0].score if hits else 0.0
+        if self.hit_filter is not None:
+            hits = self.hit_filter(hits)
         if not hits or best < self.min_score:
             return RagAnswer(
                 question,
@@ -165,7 +172,7 @@ class RagPipeline:
             r = await structured_call(
                 self.llm,
                 self.model,
-                build_messages(question, hits),
+                build_messages(question, hits, self.system_prompt),
                 schema,
                 max_attempts=2,
                 temperature=0,

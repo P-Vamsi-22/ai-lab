@@ -22,6 +22,9 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
+evals = [
+    "agentevals>=0.0.9",
+]
 mcp = [
     "mcp>=2.3.0",
 ]
@@ -49,7 +52,7 @@ packages = ["src/ai_lab"]
 
 [tool.uv]
 # The ML libraries are needed by the Day 10 lab and its tests, so install them by default.
-default-groups = ["dev", "ml", "rag", "rerank", "agents", "mcp"]
+default-groups = ["dev", "ml", "rag", "rerank", "agents", "mcp", "evals"]
 
 [tool.ruff]
 target-version = "py312"
